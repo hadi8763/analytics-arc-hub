@@ -69,3 +69,12 @@ jobs:
             sleep 5
           done
           echo "::warning::The published homepage could not be verified at $site/. Check Pages and DNS settings."
+          # Show the public DNS records needed to diagnose Pages certificate failures.
+          domain="${site#https://}"
+          domain="${domain%%/*}"
+          if [[ "$domain" != *.github.io ]]; then
+            for record in NS A AAAA CAA; do
+              dig +noall +answer "$domain" "$record"
+            done
+            dig +noall +answer "www.$domain" A
+          fi
