@@ -133,7 +133,7 @@ export const Sidebar = () => {
         {/* Footer */}
         <div className="p-4 border-t border-border">
           <motion.a
-            href="/resume.pdf"
+            href={`${import.meta.env.BASE_URL}resume.pdf`}
             target="_blank"
             className="flex items-center justify-center gap-2 w-full px-4 py-2 bg-primary/10 border border-primary/30 rounded-lg text-primary font-mono text-sm hover:bg-primary/20 transition-all interactive"
             whileHover={{ scale: 1.02 }}
