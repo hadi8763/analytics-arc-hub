@@ -5,7 +5,8 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: process.env.GITHUB_ACTIONS === "true" ? "/analytics-arc-hub/" : "/",
+  // Support both the Pages project URL and a custom domain at the root.
+  base: "./",
   server: {
     host: "::",
     port: 8080,

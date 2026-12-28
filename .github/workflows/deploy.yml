@@ -50,3 +50,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Check published homepage and assets
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          site="${SITE_URL%/}"
+          for attempt in 1 2 3; do
+            if curl -fsSL --max-time 15 "$site/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/home.html" &&
+               cmp -s dist/index.html "$RUNNER_TEMP/home.html"; then
+              for asset in dist/assets/*.{js,css}; do
+                curl -fsSL --max-time 15 "$site/${asset#dist/}" -o "$RUNNER_TEMP/asset"
+                cmp "$asset" "$RUNNER_TEMP/asset"
+              done
+              echo "Verified the published HTML, JavaScript and CSS at $site/"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::The published homepage could not be verified at $site/. Check Pages and DNS settings."
